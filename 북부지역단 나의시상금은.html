@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>[북부지역단] 나의 시상금은?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B3C5D;
+    --navy-deep:#082B44;
+    --coral:#FF6B4A;
+    --coral-deep:#E85535;
+    --wave:#17A6B7;
+    --wave-light:#5FD3DE;
+    --sand:#FFF7E6;
+    --gold:#E8A33D;
+    --ink:#12303F;
+    --line:#E4E9EC;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy) 220px, var(--sand) 220px, var(--sand) 100%);
+    font-family:'Noto Sans KR',sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:0 18px;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:28px 0 34px 0;position:relative;overflow:visible;}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,0.14);
+    color:#CFEFF3;
+    font-size:13px;font-weight:700;
+    padding:6px 14px;border-radius:999px;
+    letter-spacing:.3px;
+  }
+  .hero h1{
+    font-family:'Jua',sans-serif;
+    color:#fff;
+    font-size:30px;
+    line-height:1.35;
+    margin:14px 0 8px 0;
+    text-shadow:0 2px 0 rgba(0,0,0,0.08);
+  }
+  .hero h1 .hi{color:var(--gold);}
+  .hero p.sub{
+    color:#B9D6E0;
+    font-size:14px;
+    font-weight:500;
+    margin:0;
+  }
+  .wave-decor{
+    position:absolute;left:0;right:0;bottom:-2px;height:46px;
+    background:
+      radial-gradient(circle at 10% 60%, rgba(255,255,255,0.10) 0 24px, transparent 25px),
+      radial-gradient(circle at 40% 40%, rgba(255,255,255,0.10) 0 24px, transparent 25px),
+      radial-gradient(circle at 70% 60%, rgba(255,255,255,0.10) 0 24px, transparent 25px),
+      radial-gradient(circle at 95% 40%, rgba(255,255,255,0.10) 0 24px, transparent 25px);
+  }
+
+  /* ---------- CARD ---------- */
+  .card{
+    background:var(--white);
+    border-radius:20px;
+    padding:22px 20px;
+    margin-top:-18px;
+    box-shadow:0 10px 28px rgba(11,60,93,0.10);
+    position:relative;
+    z-index:2;
+    margin-bottom:16px;
+  }
+  .card + .card{margin-top:16px;}
+  .card-title{
+    font-family:'Jua',sans-serif;
+    font-size:19px;
+    color:var(--navy-deep);
+    margin:0 0 4px 0;
+    display:flex;align-items:center;gap:8px;
+  }
+  .card-desc{font-size:13px;color:#7C8B94;margin:0 0 16px 0;}
+
+  label.field-label{
+    display:block;font-size:14px;font-weight:700;color:var(--navy-deep);margin:20px 0 4px 0;
+  }
+  label.field-label:first-of-type{margin-top:0;}
+  .field-label .req{color:var(--coral);}
+  .field-hint{font-size:12px;color:var(--coral-deep);font-weight:700;margin:0 0 8px 0;}
+  .field-hint.mute{color:#8B99A1;font-weight:500;}
+
+  .input-row{
+    display:flex;align-items:center;
+    border:2px solid var(--line);
+    border-radius:14px;
+    padding:4px 6px 4px 16px;
+    transition:border-color .15s;
+  }
+  .input-row:focus-within{border-color:var(--wave);}
+  .input-row input{
+    flex:1;border:none;outline:none;
+    font-family:'Jua',sans-serif;
+    font-size:24px;color:var(--navy-deep);
+    padding:10px 0;width:100%;background:transparent;
+    min-width:0;
+  }
+  .input-row input::placeholder{color:#C9D3D8;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:500;}
+  .unit-badge{
+    background:var(--sand);color:var(--coral-deep);font-weight:700;font-size:14px;
+    padding:8px 12px;border-radius:10px;white-space:nowrap;
+  }
+
+  .toggle-row{
+    display:flex;align-items:center;justify-content:space-between;
+    border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;
+    gap:10px;
+  }
+  .toggle-row .t-label{font-size:14.5px;font-weight:700;color:var(--navy-deep);}
+  .toggle-row .t-sub{font-size:12px;color:#8B99A1;margin-top:2px;}
+  .switch{position:relative;width:50px;height:28px;flex:0 0 auto;}
+  .switch input{opacity:0;width:0;height:0;position:absolute;}
+  .slider{
+    position:absolute;cursor:pointer;inset:0;background:#D9E0E3;border-radius:999px;transition:.2s;
+  }
+  .slider:before{
+    content:"";position:absolute;height:22px;width:22px;left:3px;top:3px;
+    background:white;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25);
+  }
+  .switch input:checked + .slider{background:var(--coral);}
+  .switch input:checked + .slider:before{transform:translateX(22px);}
+  .toggle-row.on{border-color:var(--coral);background:#FFF3EF;}
+
+  .btn-main{
+    width:100%;margin-top:26px;
+    background:var(--coral);color:#fff;border:none;border-radius:16px;
+    font-family:'Jua',sans-serif;font-size:19px;
+    padding:18px 0;cursor:pointer;
+    box-shadow:0 8px 18px rgba(255,107,74,0.35);
+    transition:transform .1s;
+  }
+  .btn-main:active{transform:scale(0.98);}
+
+  .note-box{
+    background:var(--sand);border-radius:12px;padding:12px 14px;margin-top:16px;
+    font-size:12.5px;color:#8A5A2A;line-height:1.6;
+  }
+
+  /* ---------- RESULT ---------- */
+  #result{display:none;}
+  .result-total{
+    text-align:center;padding:8px 0 4px 0;
+  }
+  .result-total .rt-label{font-size:14px;color:#7C8B94;font-weight:700;}
+  .result-total .rt-amount{
+    font-family:'Jua',sans-serif;font-size:38px;color:var(--coral-deep);margin:6px 0;
+    word-break:keep-all;
+  }
+  .result-total .rt-tier{
+    display:inline-block;font-size:13px;background:var(--navy);color:#fff;
+    padding:5px 14px;border-radius:999px;font-weight:700;
+  }
+
+  /* wave gauge - signature element */
+  .gauge-wrap{margin:22px 0 6px 0;}
+  .gauge-labels{display:flex;justify-content:space-between;font-size:11px;color:#8B99A1;margin-bottom:6px;font-weight:700;}
+  .gauge{
+    position:relative;height:34px;border-radius:999px;background:#EAF1F3;overflow:hidden;
+    border:2px solid #DCE6E9;
+  }
+  .gauge-fill{
+    position:absolute;left:0;top:0;bottom:0;width:0%;
+    background:linear-gradient(90deg, var(--wave), var(--wave-light));
+    transition:width .8s cubic-bezier(.2,.9,.3,1);
+    border-radius:999px 0 0 999px;
+  }
+  .gauge-fill.full{border-radius:999px;}
+  .gauge-fill::after{
+    content:"";position:absolute;right:-2px;top:0;bottom:0;width:16px;
+    background:repeating-linear-gradient(-45deg, rgba(255,255,255,.35) 0 4px, transparent 4px 8px);
+  }
+  .gauge-marks{position:relative;height:14px;margin-top:2px;}
+  .gauge-marks span{position:absolute;top:0;transform:translateX(-50%);font-size:10px;color:#AAB6BC;font-weight:700;}
+  .gauge-next{
+    margin-top:10px;font-size:13px;color:var(--navy-deep);font-weight:700;text-align:center;
+    background:#F2F9FA;border-radius:10px;padding:10px;
+    word-break:keep-all;
+  }
+  .gauge-next b{color:var(--coral-deep);}
+
+  .breakdown{margin-top:22px;}
+  .b-item{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .b-item:last-child{border-bottom:none;}
+  .b-icon{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+    background:var(--sand);
+  }
+  .b-icon.off{background:#F1F3F4;opacity:.5;}
+  .b-body{flex:1;min-width:0;}
+  .b-title{font-size:14.5px;font-weight:700;color:var(--navy-deep);}
+  .b-cond{font-size:12px;color:#8B99A1;margin-top:2px;}
+  .b-amount{font-family:'Jua',sans-serif;font-size:16px;color:var(--coral-deep);white-space:nowrap;}
+  .b-amount.zero{color:#B9C2C6;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:14px;}
+
+  .gift-choice{
+    display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;
+  }
+  .gift-pill{
+    font-size:12px;font-weight:700;background:#EFF7F8;color:var(--wave);
+    padding:7px 12px;border-radius:999px;
+  }
+  .gift-or{font-size:12px;color:#AAB6BC;align-self:center;}
+
+  .bridge-card{border:2px dashed #C7DDE2;}
+  .bridge-result{
+    margin-top:16px;background:#F2F9FA;border-radius:14px;padding:16px;text-align:center;
+  }
+  .bridge-result .br-label{font-size:12.5px;color:#7C8B94;font-weight:700;}
+  .bridge-result .br-amount{font-family:'Jua',sans-serif;font-size:28px;color:var(--wave);margin:6px 0;word-break:keep-all;}
+  .bridge-result .br-cond{font-size:11.5px;color:#8B99A1;margin-top:4px;line-height:1.5;}
+  .bridge-next{
+    margin-top:12px;font-size:12.5px;color:var(--navy-deep);font-weight:700;text-align:center;
+    background:var(--sand);border-radius:10px;padding:10px;word-break:keep-all;
+  }
+  .bridge-next b{color:var(--coral-deep);}
+
+  .foot-note{
+    font-size:11.5px;color:#9AA7AD;line-height:1.7;margin-top:26px;padding:0 4px;
+  }
+  .foot-note b{color:#6C7A81;}
+
+  .disclaimer-card{
+    background:var(--navy-deep);color:#B9D6E0;border-radius:16px;padding:18px 20px;font-size:12px;line-height:1.8;margin-top:16px;
+  }
+  .disclaimer-card b{color:#fff;}
+
+  @media (prefers-reduced-motion: reduce){
+    .gauge-fill{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="hero-badge">🏖️ 8월 3주차 (8.18 화 ~ 8.21 금)</span>
+    <h1>북부지역단<br><span class="hi">나의 시상금</span>은?</h1>
+    <p class="sub">북부지역단 8월 3주차 시상 가이드 · 실적을 입력하면 예상 시상금을 바로 계산해드려요</p>
+    <div class="wave-decor"></div>
+  </div>
+
+  <!-- INPUT CARD -->
+  <div class="card">
+    <p class="card-title">📋 내 실적 입력하기</p>
+    <p class="card-desc">실적 금액은 <b>원 단위</b>로 입력해주세요. (예: 450,000)</p>
+
+    <label class="field-label">인보험 실적 <span class="req">*</span></label>
+    <p class="field-hint">* 실손보험 및 본인계약은 실적에서 제외됩니다</p>
+    <div class="input-row">
+      <input type="text" inputmode="numeric" id="insInput" class="won-input" placeholder="예: 450,000">
+      <span class="unit-badge">원</span>
+    </div>
+
+    <div class="toggle-row" id="clubRow">
+      <div>
+        <div class="t-label">도입 or 100만클럽 대상자</div>
+        <div class="t-sub">대상자는 인보험 실적 50만원 이상 구간에서 정률(60%) 대신 실적 100%가 기본시상으로 적용돼요</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="clubToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <label class="field-label">하이캡(20배수 이상) 인보험 실적</label>
+    <p class="field-hint mute">하이캡 우대시상 계산에 사용돼요. 없으면 비워두세요.</p>
+    <div class="input-row">
+      <input type="text" inputmode="numeric" id="hicap20Input" class="won-input" placeholder="예: 200,000">
+      <span class="unit-badge">원</span>
+    </div>
+
+    <label class="field-label">비암치플랜 실적</label>
+    <p class="field-hint mute">없으면 비워두세요.</p>
+    <div class="input-row">
+      <input type="text" inputmode="numeric" id="ncInput" class="won-input" placeholder="예: 100,000">
+      <span class="unit-badge">원</span>
+    </div>
+
+    <label class="field-label">하이캡(17배수 이상) 인보험 실적</label>
+    <p class="field-hint mute">2차년도 브릿지 시책 예상 시상금 계산에 사용돼요. 없으면 비워두세요.</p>
+    <div class="input-row">
+      <input type="text" inputmode="numeric" id="hicap17Input" class="won-input" placeholder="예: 200,000">
+      <span class="unit-badge">원</span>
+    </div>
+
+    <button class="btn-main" id="calcBtn">🧮 내 시상금 계산하기</button>
+
+    <div class="note-box">
+      💡 인보험 실적만 입력해도 기본 주차시상과 참여 이벤트를 바로 확인할 수 있어요. 나머지 항목은 해당될 때만 입력하세요.
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result">
+    <div class="card">
+      <div class="result-total">
+        <div class="rt-label">이번 주 예상 시상금 합계</div>
+        <div class="rt-amount" id="totalAmount">0원</div>
+        <span class="rt-tier" id="tierBadge">구간 미달성</span>
+      </div>
+
+      <div class="gauge-wrap">
+        <div class="gauge-labels"><span>인보험 실적 게이지</span><span id="gaugePct">0%</span></div>
+        <div class="gauge">
+          <div class="gauge-fill" id="gaugeFill"></div>
+        </div>
+        <div class="gauge-marks">
+          <span style="left:10%">5만</span>
+          <span style="left:20%">10만</span>
+          <span style="left:40%">20만</span>
+          <span style="left:60%">30만</span>
+          <span style="left:80%">40만</span>
+          <span style="left:100%;transform:translateX(-100%)">50만</span>
+        </div>
+        <div class="gauge-next" id="gaugeNext"></div>
+      </div>
+
+      <div class="breakdown" id="breakdown"></div>
+    </div>
+
+    <div class="card bridge-card">
+      <p class="card-title">🌉 2차년도 고하이캡 브릿지 시책 (예상)</p>
+      <p class="card-desc">하이캡 17배수 이상 계약 · 8월 3~4주차 실적 기준 예상 시상금이에요.</p>
+      <div class="bridge-result" id="bridgeResult"></div>
+      <div class="bridge-next" id="bridgeNext"></div>
+    </div>
+
+    <div class="disclaimer-card">
+      <b>📌 이 계산에 포함되지 않은 시상</b><br>
+      · 비암치플랜 판매왕 · 건수왕 순위시상 (지역단 전체 순위 집계 후 별도 안내)<br>
+      · RC인원 참여 영업팀 시상 (팀 단위 조건은 별도 확인 필요)<br><br>
+      위 시상들은 개인 실적만으로 계산할 수 없어 이 화면에는 표시되지 않아요. 자세한 내용은 담당 매니저에게 문의해주세요.
+    </div>
+  </div>
+
+  <div class="foot-note">
+    <b>유의사항</b><br>
+    · 본 계산기는 &#39;26년 8월 북부지역단 3차 영업활성화(안) 기준 참고용 모의계산이며, 실제 지급 시상금은 회사 확정 기준에 따라 달라질 수 있습니다.<br>
+    · 인보험 실적은 실손보험 및 본인계약을 제외한 금액 기준입니다.<br>
+    · 집중관리·실효보험·환수 등 관리사항 위반 시 시상이 제외될 수 있습니다.<br>
+    · 매출시상은 120% 한도 초과 시 익월 집행됩니다.<br>
+    · 2주차 참여 이벤트 사은품은 상품권과 택1이며, 관리사항 2~7은 미적용됩니다.<br>
+    · 브릿지 2차년도 시상은 8월 3~4주차 구간 달성에 더해 9월 1~2주차 인보험 실적 10만원 이상을 추가로 달성해야 최종 지급됩니다.
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1. 계산 로직 (CALCULATION LAYER)
+   - 모든 금액 단위는 원(KRW)입니다.
+   - 이 부분만 교체하면 시상 규칙 변경에 대응할 수 있습니다.
+   ========================================================= */
+
+// 인보험 기본 주차시상 (18일~21일, 4영업일) - 인보험 실적 기준
+const INSURANCE_BASE_TIERS = [
+  { min: 500000, type: 'percent', base: 0.60, label: '50만원 이상' },
+  { min: 400000, type: 'fixed',   base: 240000, label: '40만원 이상' },
+  { min: 300000, type: 'fixed',   base: 180000, label: '30만원 이상' },
+  { min: 200000, type: 'fixed',   base: 120000, label: '20만원 이상' },
+  { min: 100000, type: 'fixed',   base: 60000,  label: '10만원 이상' },
+  { min: 50000,  type: 'fixed',   base: 30000,  label: '5만원 이상' },
+];
+
+// 하이캡(20배수 이상) 우대시상 - 하이캡 20배수 실적 기준 (별도 입력값)
+const HICAP20_BONUS_TIERS = [
+  { min: 500000, type: 'percent', bonus: 0.30, label: '50만원 이상' },
+  { min: 400000, type: 'fixed',   bonus: 120000, label: '40만원 이상' },
+  { min: 300000, type: 'fixed',   bonus: 90000,  label: '30만원 이상' },
+  { min: 200000, type: 'fixed',   bonus: 60000,  label: '20만원 이상' },
+  { min: 100000, type: 'fixed',   bonus: 30000,  label: '10만원 이상' },
+  { min: 50000,  type: 'fixed',   bonus: 15000,  label: '5만원 이상' },
+];
+
+// 2주차 구간 인보험 참여 이벤트 (18일~21일, 4영업일) - 인보험 실적 기준, 사은품 or 상품권 택1
+const EVENT_TIERS = [
+  { min: 300000, gift: '[테팔] 무선청소기', cash: 90000, label: '30만원 이상' },
+  { min: 200000, gift: '[필립스] 에어프라이기', cash: 60000, label: '20만원 이상' },
+  { min: 100000, gift: '[정관장] 홍삼활기력 1SET', cash: 30000, label: '10만원 이상' },
+];
+
+// 비암치플랜 추가 100% 시상 (08.18~08.21, 4영업일)
+const NONCANCER_TIERS = [
+  { min: 100000, amount: 100000, label: '10만원 이상' },
+  { min: 50000,  amount: 50000,  label: '5만원 이상' },
+  { min: 20000,  amount: 20000,  label: '2만원 이상' },
+];
+
+// 2차년도 고하이캡 브릿지 시책 (하이캡 17배수 이상 실적 기준, 8월 3~4주차)
+const BRIDGE_TIERS = [
+  { min: 300000, amount: 1500000, pctLabel: '약 380%', label: '30만원 이상' },
+  { min: 200000, amount: 1000000, pctLabel: '약 330%', label: '20만원 이상' },
+  { min: 100000, amount: 500000,  pctLabel: '약 250%', label: '10만원 이상' },
+];
+
+const CLUB_MIN = 500000; // 100만클럽/도입 대상자 100% 적용 기준 (인보험 실적 50만원 이상)
+
+function round0(n){ return Math.round(n); }
+
+// 인보험 기본 주차시상 계산 (도입/100만클럽 대상자는 50만원 이상 구간에서 100% 적용)
+function calcInsuranceBase(amount, isClubMember){
+  const tier = INSURANCE_BASE_TIERS.find(t => amount >= t.min);
+  if (!tier) return { met: false, tierLabel: null, base: 0 };
+
+  if (tier.type === 'percent') {
+    const rate = isClubMember ? 1.00 : tier.base; // 클럽 대상자는 100%, 아니면 60%
+    return { met: true, tierLabel: tier.label, base: round0(amount * rate), isClub: isClubMember };
+  }
+  return { met: true, tierLabel: tier.label, base: tier.base, isClub: false };
+}
+
+// 하이캡(20배수 이상) 우대시상 계산 - 별도 입력값 기준
+function calcHicap20Bonus(hicapAmount){
+  const tier = HICAP20_BONUS_TIERS.find(t => hicapAmount >= t.min);
+  if (!tier) return { met: false, tierLabel: null, bonus: 0 };
+  const bonus = tier.type === 'percent' ? round0(hicapAmount * tier.bonus) : tier.bonus;
+  return { met: true, tierLabel: tier.label, bonus };
+}
+
+// 다음 구간까지 얼마나 남았는지 계산 (인보험 기본시상 게이지용)
+function calcNextInsuranceTier(amount, isClubMember){
+  const ascending = [...INSURANCE_BASE_TIERS].sort((a,b)=>a.min-b.min);
+  const next = ascending.find(t => amount < t.min);
+  if (!next) return null;
+  const gap = next.min - amount;
+  const projected = calcInsuranceBase(next.min, isClubMember);
+  return { min: next.min, label: next.label, gap, projectedBase: projected.base };
+}
+
+// 2주차 참여 이벤트 사은품 계산
+function calcEventGift(amount){
+  return EVENT_TIERS.find(t => amount >= t.min) || null;
+}
+
+// 비암치플랜 추가 시상 계산
+function calcNonCancerReward(amount){
+  const tier = NONCANCER_TIERS.find(t => amount >= t.min);
+  return tier ? { met: true, label: tier.label, amount: tier.amount } : { met: false, label: null, amount: 0 };
+}
+
+// 브릿지 2차년도 시상 계산 (하이캡 17배수 이상 실적 기준)
+function calcBridgeReward(amount){
+  const tier = BRIDGE_TIERS.find(t => amount >= t.min);
+  return tier ? { met: true, label: tier.label, amount: tier.amount, pctLabel: tier.pctLabel } : { met: false, label: null, amount: 0, pctLabel: null };
+}
+
+// 브릿지 다음 구간까지 남은 금액
+function calcBridgeNextTier(amount){
+  const ascending = [...BRIDGE_TIERS].sort((a,b)=>a.min-b.min);
+  const next = ascending.find(t => amount < t.min);
+  if (!next) return null;
+  const gap = next.min - amount;
+  return { min: next.min, label: next.label, gap, projectedAmount: next.amount, pctLabel: next.pctLabel };
+}
+
+function fmtWon(n){
+  return Math.round(n).toLocaleString('ko-KR') + '원';
+}
+
+/* =========================================================
+   2. UI 렌더링 로직 (UI LAYER)
+   ========================================================= */
+
+// 입력창에 천 단위 콤마 자동 포맷
+document.querySelectorAll('.won-input').forEach(input => {
+  input.addEventListener('input', (e) => {
+    const raw = e.target.value.replace(/[^0-9]/g, '');
+    e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
+  });
+});
+
+function getWonValue(id){
+  const raw = document.getElementById(id).value.replace(/[^0-9]/g, '');
+  return raw ? parseInt(raw, 10) : 0;
+}
+
+document.getElementById('clubToggle').addEventListener('change', (e) => {
+  document.getElementById('clubRow').classList.toggle('on', e.target.checked);
+});
+
+document.getElementById('calcBtn').addEventListener('click', runCalculation);
+
+function runCalculation(){
+  const insAmount = getWonValue('insInput');
+  const hicap20Amount = getWonValue('hicap20Input');
+  const ncAmount = getWonValue('ncInput');
+  const hicap17Amount = getWonValue('hicap17Input');
+  const isClubMember = document.getElementById('clubToggle').checked;
+
+  const insResult = calcInsuranceBase(insAmount, isClubMember);
+  const nextTier = calcNextInsuranceTier(insAmount, isClubMember);
+  const hicapResult = calcHicap20Bonus(hicap20Amount);
+  const gift = calcEventGift(insAmount);
+  const nc = calcNonCancerReward(ncAmount);
+
+  const total = insResult.base + hicapResult.bonus + (gift ? gift.cash : 0) + nc.amount;
+
+  // 총액 & 배지
+  document.getElementById('totalAmount').textContent = fmtWon(total);
+  document.getElementById('tierBadge').textContent = insResult.met ? insResult.tierLabel + ' 달성' : '5만원 미만 (시상 없음)';
+
+  // 게이지 (0~50만원 스케일)
+  const pct = Math.min((insAmount / 500000) * 100, 100);
+  const fillEl = document.getElementById('gaugeFill');
+  fillEl.style.width = pct + '%';
+  fillEl.classList.toggle('full', pct >= 100);
+  document.getElementById('gaugePct').textContent = Math.round(pct) + '%';
+
+  const nextEl = document.getElementById('gaugeNext');
+  if (nextTier) {
+    nextEl.innerHTML = `다음 구간(<b>${nextTier.label}</b>)까지 <b>${fmtWon(nextTier.gap)}</b> 남았어요! 도달 시 기본시상 <b>${fmtWon(nextTier.projectedBase)}</b>`;
+  } else {
+    nextEl.innerHTML = `🎉 최고 구간에 도달했어요! 최고 시상금을 받고 있어요.`;
+  }
+
+  // 세부 내역
+  const breakdown = document.getElementById('breakdown');
+  breakdown.innerHTML = '';
+
+  const baseCond = insResult.met
+    ? insResult.tierLabel + (insResult.isClub ? ' · 100만클럽 100% 적용' : '')
+    : '5만원 미만';
+  breakdown.appendChild(makeItem('💰', '인보험 기본 주차시상', baseCond, insResult.met ? fmtWon(insResult.base) : null));
+
+  const hicapCond = hicapResult.met ? hicapResult.tierLabel + ' (하이캡 20배수 실적 기준)' : '하이캡 20배수 실적 5만원 미만';
+  breakdown.appendChild(makeItem('🏆', '하이캡 우대시상 (20배수↑)', hicapCond, hicapResult.met ? fmtWon(hicapResult.bonus) : null));
+
+  const giftItem = makeItem('🎁', '2주차 참여 이벤트', gift ? gift.label + ' · 사은품 또는 상품권 택1' : '인보험 실적 10만원 미만 (대상 아님)', gift ? fmtWon(gift.cash) + ' 상당' : null);
+  if (gift) {
+    const choice = document.createElement('div');
+    choice.className = 'gift-choice';
+    choice.innerHTML = `<span class="gift-pill">${gift.gift}</span><span class="gift-or">OR</span><span class="gift-pill">상품권 ${fmtWon(gift.cash)}</span>`;
+    giftItem.querySelector('.b-body').appendChild(choice);
+  }
+  breakdown.appendChild(giftItem);
+
+  breakdown.appendChild(makeItem('➕', '비암치플랜 추가 100% 시상', nc.met ? nc.label + ' (본인계약 인정 연장)' : '비암치플랜 실적 2만원 미만', nc.met ? fmtWon(nc.amount) : null));
+
+  // 브릿지 2차년도 시상 (예상)
+  const bridgeResult = calcBridgeReward(hicap17Amount);
+  const bridgeNextTier = calcBridgeNextTier(hicap17Amount);
+  const bridgeResultEl = document.getElementById('bridgeResult');
+  if (bridgeResult.met) {
+    bridgeResultEl.innerHTML = `
+      <div class="br-label">${bridgeResult.label} 구간 · 예상 시상금 (${bridgeResult.pctLabel})</div>
+      <div class="br-amount">${fmtWon(bridgeResult.amount)}</div>
+      <div class="br-cond">9월 1~2주차 인보험 실적 10만원 이상 추가 달성 시 최종 지급돼요</div>
+    `;
+  } else {
+    bridgeResultEl.innerHTML = `
+      <div class="br-label">현재 구간</div>
+      <div class="br-amount" style="color:#B9C2C6;font-size:20px;">10만원 미만 · 대상 아님</div>
+      <div class="br-cond">하이캡 17배수 이상 인보험 실적 10만원부터 브릿지 시상 대상이에요</div>
+    `;
+  }
+  const bridgeNextEl = document.getElementById('bridgeNext');
+  if (bridgeNextTier) {
+    bridgeNextEl.innerHTML = `다음 구간(<b>${bridgeNextTier.label}</b>)까지 <b>${fmtWon(bridgeNextTier.gap)}</b> 남았어요! 도달 시 예상 시상금 <b>${fmtWon(bridgeNextTier.projectedAmount)}</b> (${bridgeNextTier.pctLabel})`;
+  } else {
+    bridgeNextEl.innerHTML = `🎉 브릿지 시책 최고 구간에 도달했어요!`;
+  }
+
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function makeItem(icon, title, cond, amount){
+  const el = document.createElement('div');
+  el.className = 'b-item';
+  el.innerHTML = `
+    <div class="b-icon ${amount ? '' : 'off'}">${icon}</div>
+    <div class="b-body">
+      <div class="b-title">${title}</div>
+      <div class="b-cond">${cond}</div>
+    </div>
+    <div class="b-amount ${amount ? '' : 'zero'}">${amount ? amount : '해당없음'}</div>
+  `;
+  return el;
+}
+</script>
+</body>
+</html>
